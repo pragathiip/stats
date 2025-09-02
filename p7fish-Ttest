@@ -1,0 +1,18 @@
+
+fish_data <- read.csv("fish_prices.csv", header = TRUE)
+
+# View the dataset
+head(fish_data)
+
+# -------------------------------
+# 2. Paired t-test (1970 vs 1980)
+# -------------------------------
+t_test <- t.test(fish_data$Price_1970, fish_data$Price_1980,
+                 paired = TRUE, alternative = "two.sided", conf.level = 0.95)
+print(t_test)
+
+# 3. Compute mean difference and confidence interval
+# -------------------------------
+mean_diff <- mean(fish_data$Price_1980 - fish_data$Price_1970)
+cat("Average price increase from 1970 to 1980:", mean_diff, "\n")
+cat("95% Confidence Interval for the change:", t_test$conf.int, "\n")

@@ -1,0 +1,54 @@
+library(dplyr)
+patient_df <- read.csv("C:\\Users\\Dell\\Downloads\\patient-feedback.csv")
+
+# View first few rows
+head(patient_df)
+
+# Summary statistics
+summary(patient_df)
+
+# -------------------------------
+# 2. Cardio Good Fitness Dataset
+# -------------------------------
+# Load dataset
+fitness_df <- read.csv("C:\\Users\\Dell\\Downloads\\CardioGoodFitness.csv")
+
+# View first few rows
+head(fitness_df)
+
+# Select continuous variables for analysis
+continuous_vars <- fitness_df[, c("Age","Education","Usage","Fitness","Income","Miles")]
+
+# Scatterplot matrix for continuous variables
+pairs(continuous_vars, main = "Scatterplot Matrix of Cardio Good Fitness Data")
+
+# Correlation matrix
+cor_matrix <- cor(continuous_vars)
+print("Correlation Matrix:")
+print(cor_matrix)
+
+# -------------------------------
+# Find strongest positive and negative correlations
+# -------------------------------
+
+# Exclude self-correlations by setting diagonal to NA
+diag(cor_matrix) <- NA
+
+# Strongest positive correlation
+max_cor <- max(cor_matrix, na.rm = TRUE)
+pos_pair <- which(cor_matrix == max_cor, arr.ind = TRUE)
+cat("Strongest Positive Correlation:\n")
+cat(rownames(cor_matrix)[pos_pair[1]], "and", colnames(cor_matrix)[pos_pair[2]], "=", max_cor, "\n\n")
+
+# Strongest negative correlation
+min_cor <- min(cor_matrix, na.rm = TRUE)
+neg_pair <- which(cor_matrix == min_cor, arr.ind = TRUE)
+cat("Strongest Negative Correlation:\n")
+cat(rownames(cor_matrix)[neg_pair[1]], "and", colnames(cor_matrix)[neg_pair[2]], "=", min_cor, "\n\n")
+
+# Interpretation of negative correlation
+cat("Interpretation of Negative Correlation:\n")
+cat(paste("The negative correlation between", rownames(cor_matrix)[neg_pair[1]], "and",
+          colnames(cor_matrix)[neg_pair[2]],
+          "indicates that as", rownames(cor_matrix)[neg_pair[1]],
+          "increases,", colnames(cor_matrix)[neg_pair[2]], "tends to decrease.\n"))

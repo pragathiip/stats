@@ -1,0 +1,55 @@
+# Load required libraries
+library(ggplot2)
+library(dplyr)
+library(readr)
+
+# 1. Load the dataset and find summary statistics
+data <- read.csv("medicalmalpractice.csv")
+summary(data$Amount)
+
+# 2. Histogram of Claim Amount (Log scale)
+ggplot(data, aes(x = log10(Amount))) +
+  geom_histogram(fill = "lightblue", bins = 20, color = "black") +
+  labs(
+    title = "Histogram of Claim Amounts (Log Scale)",
+    x = "Log10(Amount)",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+
+# 3. Boxplot for top 3 most frequent specialties
+top3_specialty <- data %>%
+  count(Specialty, name = "n") %>%
+  slice_max(n, n = 3) %>%
+  pull(Specialty)
+
+data %>%
+  filter(Specialty %in% top3_specialty) %>%
+  ggplot(aes(x = Specialty, y = Amount, fill = Specialty)) +
+  geom_boxplot() +
+  coord_flip() +
+  labs(
+    title = "Claim Amounts by Top 3 Specialties",
+    x = "Specialty",
+    y = "Claim Amount"
+  ) +
+  theme_minimal()
+
+# 4. Percentage of selected specialties
+total <- nrow(data)
+spec_percent <- data %>%
+  group_by(Specialty) %>%
+  summarise(
+    n = n(),
+    pct = round(100 * n / total, 2)
+  ) %>%
+  filter(Specialty %in% c("Anesthesiology", "Dermatology", "Orthopedic Surgery"))
+
+print("Percentage of Selected Specialties:")
+print(spec_percent)
+
+# 5. Correlation between Age and Claim Amount
+correlation_result <- cor.test(data$Age, data$Amount)
+
+cat("\nSpearman or Pearson Correlation between Age and Claim Amount:\n")
+print(correlation_result)

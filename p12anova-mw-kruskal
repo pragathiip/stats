@@ -1,0 +1,31 @@
+# Load dataset
+data(iris)
+
+# View structure
+str(iris)
+
+### ---------------------------
+### 1. ANOVA Test
+### ---------------------------
+anova_model <- aov(Sepal.Length ~ Species, data = iris)
+summary(anova_model)
+
+# Post-hoc test (to see which species differ)
+TukeyHSD(anova_model)
+
+### ---------------------------
+### 2. Mann–Whitney U Test
+### ---------------------------
+# Compare Sepal.Length between Setosa and Versicolor
+setosa <- subset(iris, Species == "setosa")$Sepal.Length
+versicolor <- subset(iris, Species == "versicolor")$Sepal.Length
+
+wilcox.test(setosa, versicolor)
+
+### ---------------------------
+### 3. Kruskal–Wallis Test
+### ---------------------------
+kruskal.test(Sepal.Length ~ Species, data = iris)
+
+# Pairwise comparisons (non-parametric post-hoc)
+pairwise.wilcox.test(iris$Sepal.Length, iris$Species, p.adjust.method = "bonferroni")

@@ -1,0 +1,27 @@
+library(ggplot2)
+
+# Load data
+data <- read.csv("C:/Users/Dell/Downloads/pricequotes.csv")
+
+# Summary statistics
+print(summary(data))
+
+# Calculate SD and SE for Barry and Mary
+n_barry <- length(data$Barry.Price)
+n_mary <- length(data$Mary.Price)
+
+sd_barry <- sd(data$Barry.Price)
+sd_mary <- sd(data$Mary.Price)
+
+se_barry <- sd_barry / sqrt(n_barry)
+se_mary <- sd_mary / sqrt(n_mary)
+
+cat("\nMary: SD =", sd_mary, " | SE =", se_mary, "\n")
+cat("Barry: SD =", sd_barry, " | SE =", se_barry, "\n")
+
+# Boxplot without pivot_longer
+ggplot() +
+  geom_boxplot(data = data, aes(x = "Barry", y = Barry.Price), fill = "skyblue") +
+  geom_boxplot(data = data, aes(x = "Mary", y = Mary.Price), fill = "lightgreen") +
+  scale_x_discrete(limits = c("Barry", "Mary")) +
+  labs(title = "Boxplot of Price Quotes", x = "Person", y = "Price")
